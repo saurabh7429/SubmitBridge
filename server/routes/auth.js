@@ -428,7 +428,15 @@ router.get("/me", authMiddleware, async (req, res) => {
       return res.status(404).json({ message: "Teacher profile not found." });
     }
 
-    res.json({ teacher });
+    res.json({
+      teacher: {
+        id: teacher.id,
+        name: teacher.name,
+        email: teacher.email,
+        collegeName: teacher.college_name,
+        created_at: teacher.created_at,
+      },
+    });
   } catch (err) {
     res.status(500).json({ message: "Server error.", error: err.message });
   }
